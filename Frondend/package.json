@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "tw:generate": "node scripts/generate-tailwind-css.mjs",
+    "predev": "npm run tw:generate",
     "dev": "vite",
+    "prebuild": "npm run tw:generate",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
