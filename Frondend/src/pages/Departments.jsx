@@ -56,7 +56,7 @@ const Departments = () => {
   return (
     <section className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-800">Departments</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">Departments</h1>
         <p className="mt-1 text-sm text-slate-500">Organize employees by department structure.</p>
       </div>
 
@@ -93,13 +93,13 @@ const Departments = () => {
             departments.map((department) => (
               <div
                 key={department._id}
-                className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 transition hover:bg-slate-50"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 transition hover:bg-slate-50"
               >
-                <span className="font-medium text-slate-700">{department.name}</span>
+                <span className="break-words font-medium text-slate-700">{department.name}</span>
                 <button
                   type="button"
                   onClick={() => handleDeleteDepartment(department._id)}
-                  className="rounded-lg bg-rose-100 p-2.5 text-rose-600 transition hover:bg-rose-200"
+                  className="shrink-0 rounded-lg bg-rose-100 p-2.5 text-rose-600 transition hover:bg-rose-200"
                   title="Delete"
                 >
                   <FaTrash />

@@ -44,12 +44,12 @@ const Employees = () => {
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-800">Employees</h1>
+          <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">Employees</h1>
           <p className="mt-1 text-sm text-slate-500">Manage records, actions, and employee details.</p>
         </div>
         <Link
           to="/admin-dashboard/add-new-employee"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/20 hover:from-teal-700 hover:to-emerald-700"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/20 hover:from-teal-700 hover:to-emerald-700 sm:w-auto"
         >
           <FaPlus /> Add New Employee
         </Link>
@@ -69,7 +69,7 @@ const Employees = () => {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 md:w-auto"
           >
             Search
           </button>
@@ -78,7 +78,7 @@ const Employees = () => {
 
       <div className="overflow-hidden rounded-2xl border border-white/70 bg-white/90 shadow-xl backdrop-blur">
         <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
+          <table className="min-w-[760px] text-left text-sm">
             <thead className="bg-slate-100/85 text-slate-700">
               <tr>
                 <th className="px-4 py-3 font-semibold">S.No</th>

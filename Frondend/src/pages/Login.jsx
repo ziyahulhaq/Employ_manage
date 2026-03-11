@@ -8,6 +8,7 @@ const getHomeRouteByRole = (role) => {
   if (role === "admin") return "/admin-dashboard";
   return "/employee-dashboard";
 };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Login = () => {
   const { login, isAuthenticated, user } = useAuth();
@@ -23,11 +24,25 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await login({ email, password });
+      const normalizedEmail = email.trim().toLowerCase();
+
+      if (!normalizedEmail || password.trim().length === 0) {
+        throw new Error("Email and password are required");
+      }
+
+      if (!EMAIL_PATTERN.test(normalizedEmail)) {
+        throw new Error("Please enter a valid email address");
+      }
+
+      const response = await login({ email: normalizedEmail, password });
+      if (!response?.token || !response?.user?.role) {
+        throw new Error("Unexpected login response");
+      }
+
       showToast("Login successful", "success");
       navigate(getHomeRouteByRole(response?.user?.role));
     } catch (error) {
-      const message = error.response?.data?.message || "Login failed";
+      const message = error.response?.data?.message || error.message || "Login failed";
       showToast(message, "error");
     } finally {
       setLoading(false);
@@ -78,6 +93,7 @@ const Login = () => {
                 <input
                   className="w-full border-none bg-transparent text-slate-700 outline-none placeholder:text-slate-400"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="admin@example.com"
@@ -93,6 +109,7 @@ const Login = () => {
                 <input
                   className="w-full border-none bg-transparent text-slate-700 outline-none placeholder:text-slate-400"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter password"

@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || process.env.JWT_KEY;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const signToken = (user) => {
   if (!JWT_SECRET) {
@@ -36,6 +37,11 @@ const register = async (req, res) => {
 
     const normalizedEmail = email.toLowerCase().trim();
     const normalizedEmployeeId = employeeId.trim();
+    const passwordValue = String(password);
+
+    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
 
     const existingUser = await User.findOne({
       $or: [{ email: normalizedEmail }, { employeeId: normalizedEmployeeId }],
@@ -45,7 +51,7 @@ const register = async (req, res) => {
       return res.status(409).json({ message: "Email or Employee ID already exists" });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(passwordValue, 10);
 
     await User.create({
       name: name.trim(),
@@ -64,17 +70,23 @@ const register = async (req, res) => {
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    const passwordValue = typeof password === "string" ? password : "";
 
-    if (!email || !password) {
+    if (!normalizedEmail || !passwordValue || passwordValue.trim().length === 0) {
       return res.status(400).json({ message: "Email and password are required" });
     }
 
-    const user = await User.findOne({ email: email.toLowerCase() }).populate("department", "name");
+    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
+    }
+
+    const user = await User.findOne({ email: normalizedEmail }).populate("department", "name");
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await bcrypt.compare(passwordValue, user.password);
     if (!isPasswordValid) {
       return res.status(401).json({ message: "Invalid credentials" });
     }

@@ -23,7 +23,7 @@ const EmployeeSalary = () => {
   return (
     <section className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-800">My Salary</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">My Salary</h1>
         <p className="mt-1 text-sm text-slate-500">Track your monthly salary records.</p>
       </div>
 
@@ -31,7 +31,7 @@ const EmployeeSalary = () => {
         <h2 className="mb-3 text-lg font-bold text-slate-800">Salary History</h2>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
+          <table className="min-w-[620px] text-left text-sm">
             <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Month</th>

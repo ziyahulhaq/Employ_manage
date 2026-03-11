@@ -35,17 +35,17 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed right-4 top-4 z-50 space-y-2">
+      <div className="pointer-events-none fixed inset-x-3 top-4 z-50 space-y-2 sm:inset-x-auto sm:right-4">
         {toasts.map((toast) => {
           const style = toastStyles[toast.type] || toastStyles.info;
 
           return (
             <div
               key={toast.id}
-              className={`flex min-w-72 items-center gap-3 rounded-xl border bg-white/95 px-4 py-3 text-sm text-slate-700 shadow-xl backdrop-blur ${style.border}`}
+              className={`flex w-full items-center gap-3 rounded-xl border bg-white/95 px-4 py-3 text-sm text-slate-700 shadow-xl backdrop-blur sm:min-w-72 sm:w-auto ${style.border}`}
             >
               {style.icon}
-              <span className="font-medium">{toast.message}</span>
+              <span className="font-medium break-words">{toast.message}</span>
             </div>
           );
         })}

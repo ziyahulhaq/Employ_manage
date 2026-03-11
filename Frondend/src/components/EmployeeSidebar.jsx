@@ -12,7 +12,7 @@ const EmployeeSidebar = ({ isOpen, closeSidebar }) => {
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-40 h-screen w-72 border-r border-white/20 bg-gradient-to-b from-sky-800 via-cyan-700 to-teal-700 text-white shadow-2xl transition-transform duration-200 ${
+      className={`fixed left-0 top-0 z-40 h-screen w-72 overflow-y-auto border-r border-white/20 bg-gradient-to-b from-sky-800 via-cyan-700 to-teal-700 text-white shadow-2xl transition-transform duration-200 ${
         isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
       }`}
     >
@@ -21,7 +21,7 @@ const EmployeeSidebar = ({ isOpen, closeSidebar }) => {
         <p className="text-xs text-cyan-100">Self Service Dashboard</p>
       </div>
 
-      <nav className="space-y-2 p-4">
+      <nav className="space-y-2 p-4 pb-6">
         {navItems.map((item) => {
           const isActive =
             location.pathname === item.to ||

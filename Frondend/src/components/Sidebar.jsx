@@ -22,7 +22,7 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-40 h-screen w-72 border-r border-white/20 bg-gradient-to-b from-teal-800 via-teal-700 to-emerald-700 text-white shadow-2xl transition-transform duration-200 ${
+      className={`fixed left-0 top-0 z-40 h-screen w-72 overflow-y-auto border-r border-white/20 bg-gradient-to-b from-teal-800 via-teal-700 to-emerald-700 text-white shadow-2xl transition-transform duration-200 ${
         isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
       }`}
     >
@@ -42,7 +42,7 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
         </div>
       </div>
 
-      <nav className="space-y-2 p-4">
+      <nav className="space-y-2 p-4 pb-6">
         {navItems.map((item) => {
           const isActive =
             location.pathname === item.to ||

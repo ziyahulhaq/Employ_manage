@@ -27,7 +27,7 @@ const AdminLayout = () => {
           <div className="absolute top-44 right-8 h-64 w-64 rounded-full bg-emerald-200/30 blur-3xl" />
         </div>
 
-        <main className="px-4 pb-8 pt-6 md:px-8">
+        <main className="px-3 pb-8 pt-5 sm:px-4 sm:pt-6 md:px-8">
           <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>

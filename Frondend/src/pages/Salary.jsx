@@ -77,7 +77,7 @@ const Salary = () => {
   return (
     <section className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-800">Salary Management</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">Salary Management</h1>
         <p className="mt-1 text-sm text-slate-500">Record monthly salaries and inspect payout history.</p>
       </div>
 
@@ -147,7 +147,7 @@ const Salary = () => {
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/20 transition hover:from-teal-700 hover:to-emerald-700 disabled:opacity-70"
+          className="mt-4 w-full rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/20 transition hover:from-teal-700 hover:to-emerald-700 disabled:opacity-70 sm:w-auto"
         >
           {loading ? "Saving..." : "Add Salary Record"}
         </button>
@@ -157,7 +157,7 @@ const Salary = () => {
         <h2 className="mb-3 text-lg font-bold text-slate-800">Salary History</h2>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
+          <table className="min-w-[620px] text-left text-sm">
             <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Month</th>

@@ -42,7 +42,7 @@ const EmployeeLeaves = () => {
   return (
     <section className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-800">My Leaves</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">My Leaves</h1>
         <p className="mt-1 text-sm text-slate-500">Apply for leave and monitor approval status.</p>
       </div>
 
@@ -90,7 +90,7 @@ const EmployeeLeaves = () => {
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-sky-700 hover:to-cyan-800 disabled:opacity-70"
+          className="mt-4 w-full rounded-xl bg-gradient-to-r from-sky-600 to-cyan-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-sky-700 hover:to-cyan-800 disabled:opacity-70 sm:w-auto"
         >
           {loading ? "Submitting..." : "Submit Leave"}
         </button>
@@ -100,7 +100,7 @@ const EmployeeLeaves = () => {
         <h2 className="mb-3 text-lg font-bold text-slate-800">My Leave History</h2>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
+          <table className="min-w-[620px] text-left text-sm">
             <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">From</th>

@@ -22,7 +22,7 @@ const EmployeeLayout = () => {
       <div className="relative md:pl-72">
         <TopNavbar toggleSidebar={() => setIsSidebarOpen((prev) => !prev)} />
 
-        <main className="px-4 pb-8 pt-6 md:px-8">
+        <main className="px-3 pb-8 pt-5 sm:px-4 sm:pt-6 md:px-8">
           <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>

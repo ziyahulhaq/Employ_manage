@@ -37,18 +37,18 @@ const EmployeeDetails = () => {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-bold text-slate-800">Employee Details</h1>
         <Link
-          className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900"
+          className="rounded-lg bg-slate-800 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-slate-900"
           to="/admin-dashboard/employees"
         >
           Back
         </Link>
       </div>
 
-      <div className="rounded-xl bg-white p-6 shadow">
-        <div className="flex flex-wrap items-start gap-6">
+      <div className="rounded-xl bg-white p-4 shadow sm:p-6">
+        <div className="flex flex-wrap items-start gap-5 sm:gap-6">
           {employee.image ? (
             <img
               src={resolveImageUrl(employee.image)}
@@ -61,12 +61,13 @@ const EmployeeDetails = () => {
             </div>
           )}
 
-          <div className="grid flex-1 gap-3 sm:grid-cols-2">
+          <div className="grid min-w-0 flex-1 gap-3 text-sm sm:grid-cols-2 sm:text-base">
             <p>
               <span className="font-semibold">Name:</span> {employee.name}
             </p>
             <p>
-              <span className="font-semibold">Email:</span> {employee.email}
+              <span className="font-semibold">Email:</span>{" "}
+              <span className="break-all">{employee.email}</span>
             </p>
             <p>
               <span className="font-semibold">Employee ID:</span> {employee.employeeId}

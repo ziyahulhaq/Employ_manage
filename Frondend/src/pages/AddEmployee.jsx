@@ -37,7 +37,7 @@ const AddEmployee = () => {
   return (
     <section className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight text-slate-800">Add New Employee</h1>
+        <h1 className="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">Add New Employee</h1>
         <p className="mt-1 text-sm text-slate-500">Create a complete profile and account credentials.</p>
       </div>
 
